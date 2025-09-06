@@ -1,25 +1,45 @@
-import logo from './logo.svg';
+
+import { useState } from 'react';
 import './App.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+  const [tasks,setTasks]= useState([]);
+  const [newtask,setNewtask]=useState('');
+
+const addTask = (e)=>{
+  e.preventDefault();
+  if(newtask.trim()!==''){
+    setTasks([...tasks,newtask]);
+    setNewtask('');
+  }
+}
+
+const deleteTask=(index)=>{
+  const updateTask = tasks.filter((_,i) => i !== index );
+    setTasks(updateTask);
+}
+
+
+  return(
+    <div className='todo-app'>
+
+      <form style={{margin:"auto",marginTop:"300px"}}>
+        <input type="text" value={newtask} placeholder='Enter Task' onChange={(e)=>setNewtask(e.target.value)}/>
+        <button onClick={addTask}> Add Task</button>
+        
+      </form>
+
+      <ul>
+        {tasks.map((item,index)=>(
+          <li key={index}>
+          {item}
+          <button onClick={()=> deleteTask(index)}>Remove Task</button>
+        </li>
+        ))}
+      </ul>
+      
     </div>
-  );
+  )
 }
 
 export default App;
